@@ -1,0 +1,1037 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.40in,textheight=9.00in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype,tikz,xurl}
+\definecolor{accent}{RGB}{0,100,97}
+\definecolor{navy}{RGB}{21,71,108}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={Ballistic annihilation at large speed ratio},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pst}{p_{*}}
+\allowdisplaybreaks
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\title[Ballistic annihilation at large speed ratio]{Ballistic annihilation at large speed ratio}
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{1 January 2027}
+\subjclass[2020]{Primary 60K35. Secondary 82C22}
+\keywords{Ballistic annihilation, phase transition, asymmetric velocities, renewal spacings}
+\begin{document}
+\begin{abstract}
+Particles on the line have velocity $+1$, $0$ or $-v$, chosen independently, and
+annihilate in pairs when they collide. Their spacings are independent with an
+atomless law, the stationary particles have density $p$, and a proportion
+$\lambda$ of the moving particles move right. We show that as $v\to\infty$ both critical
+densities for the survival of stationary particles tend to
+$\max\{\lambda/(1+\lambda),(1-2\lambda)/(2-2\lambda)\}$, for every spacing law.
+With a connectedness argument this shows that the universal upper and lower bounds
+of Junge and Lyu on the critical densities are optimal for every $\lambda$. A
+similar argument shows that for every $v$ the infimum over $\lambda$ of the lower
+critical density is $1/4$.
+For $\lambda>1/3$ and large $v$, the fixed point of Junge and Lyu is unique
+for every atomless spacing law, even one of infinite mean.
+If the probability that a spacing is at most $t$ is asymptotic to $ct^\beta$
+at zero, we compute the limit of $v^\beta$ times the difference between
+$\lambda/(1+\lambda)$ and the critical density. This limit is finite exactly
+when the spacings have finite moment of order $\beta$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection*{The model}
+Particles are placed on the line with independent spacings distributed as
+$\ell$, whose law $\mu$ on $(0,\infty)$ has no atoms. Independently, each
+particle receives the velocity $+1$, $0$ or $-v$ with probabilities
+\[
+ r=\lambda(1-p),\qquad p,\qquad l=(1-\lambda)(1-p),
+\]
+where $p,\lambda\in(0,1)$ and $v>0$. All particles move from time zero and two
+particles that meet are both removed. Since $\mu$ has no atoms, almost surely no
+three particles meet at one point. By scaling and translating velocities this
+covers every system with three velocities and atomless spacings \cite{JL}.
+
+Put a stationary particle at the origin. Let $A$ be the index, counted outwards,
+of the first particle of velocity $-v$ on $(0,\infty)$ that reaches the origin
+when only the particles on $(0,\infty)$ are present. Similarly, let $B$ be the
+index of the first particle of velocity $+1$ on $(-\infty,0)$ that reaches it when
+only those are present. An index is $\infty$ if there is no such particle. With
+$a=\PP(A<\infty)$ and $b=\PP(B<\infty)$, the stationary particle survives with
+probability
+\[
+ \theta(p,\lambda,v)=(1-a)(1-b).
+\]
+Following \cite{JL}, let $p_c^-=\inf\{p:\theta>0\}$ and
+$p_c^+=\sup\{p:\theta=0\}$. It is open whether the two numbers always coincide.
+
+\subsection*{What was known}
+Elskens and Frisch \cite{EF} analysed annihilation with two velocities. For three
+velocities Krapivsky, Redner and Leyvraz \cite{KRL} and Droz, Rey, Frachebourg
+and Piasecki \cite{DRFP} analysed it in the physics literature. In particular
+\cite{KRL} argues that in the limits $v\to0$ and $v\to\infty$ the system behaves
+like one with two velocities. The same paper predicts from a heuristic and
+simulations that for every $v$ the point where the three phases meet has
+stationary density $1/4$. In the symmetric case $v=1$, $\lambda=1/2$,
+Haslegrave, Sidoravicius and Tournier \cite{HST} proved that
+$p_c^-=p_c^+=1/4$ for every atomless spacing law. For general $p,\lambda,v$,
+Junge and Lyu \cite{JL} used a mass transport principle to obtain equations for
+the half-line arrival probabilities. They proved that $\theta=0$ whenever
+$p\le\mathcal F(p)$ for an explicit function $\mathcal F$ of the probability that, conditional
+on both arrivals, one of them precedes the other. They conjectured that
+$\theta>0$ whenever $p>\mathcal F(p)$ and that the transition is at a single point, and they
+proved the universal bounds
+\begin{equation}\label{jlbounds}
+ f_*(\lambda)\le p_c^-\le p_c^+\le f^*(\lambda),\quad
+ f_*=\max\Bigl\{\tfrac{1-2\lambda}{2-2\lambda},\tfrac14,
+ \tfrac{2\lambda-1}{2\lambda}\Bigr\},\quad
+ f^*=\max\Bigl\{\tfrac{1-\lambda}{2-\lambda},\tfrac{\lambda}{1+\lambda}\Bigr\}.
+\end{equation}
+Haslegrave and Tournier \cite{HT} showed that the law of $A$ depends on $\mu$ when
+$v=1$ and $\lambda\ne1/2$, and wrote that simulations suggest that the critical
+density, should it exist, could depend on $\mu$. Finding $p_c$ for an asymmetric
+three velocity system was recorded as open in \cite{ADJLPR}.
+
+Recent work posted on GitHub, not yet refereed, goes further. Zhang and Cui \cite{ZC}
+proved the converse criterion, that $\theta>0$ exactly when $p>\mathcal F(p)$, and gave two
+spacing laws at $\lambda=1/2$, $v=512$ whose transitions lie in disjoint intervals.
+Uniqueness of the transition has since been obtained in several ranges. Sun \cite{Sun}
+obtained it for spacings bounded above and away from zero when $\lambda\ge1/2$
+and $v$ is large compared with their ratio. The same work treats exponential
+spacings at $\lambda=1/2$, $v\ge50$, and some other gamma spacings. For every
+atomless law Ma \cite{Ma} and Kuang \cite{Kuang} proved it in windows near
+$\lambda=0$ and $\lambda=1$ that depend on $v$. Qian \cite{Qian} proved it for
+$\lambda\le1/10$ and $\lambda\ge9/10$ at every speed. Xie \cite{Xie} extended the result at all speeds
+to $\min(\lambda,1-\lambda)\le1/5$. We use Qian's method of stopping the
+inspection at a given distance and Xie's combined bound on the number of
+sites inspected. The distance comparison in these works leads to a signed
+measure. We show that its limit as $v\to\infty$ is positive and compute its
+mass, which gives a strict contraction throughout $\lambda>1/3$.
+
+\subsection*{Results}
+We prove a limit theorem for the survival probability as the speed ratio grows,
+deduce that the bounds \eqref{jlbounds} cannot be improved, and then describe the
+transition near the limit. Set $s=p+r=1-l$ and
+\[
+ \pst(\lambda)=\max\Bigl\{\frac{\lambda}{1+\lambda},\frac{1-2\lambda}{2-2\lambda}\Bigr\}.
+\]
+Throughout, $x_+=\max\{x,0\}$. The first four theorems require no moment of $\ell$.
+
+\begin{theorem}\label{thm:limit}
+For every atomless $\mu$ and every $\lambda\in(0,1)$, as $v\to\infty$,
+\[
+ \theta(p,\lambda,v)\to
+ \Bigl(1-\frac ls\Bigr)_+\Bigl(1-\frac rp\Bigr)_+,
+\]
+uniformly for $p$ in compact subsets of $(0,1)$.
+\end{theorem}
+
+So in the limit the stationary particle can survive only if the particles of
+velocity $-v$ have density below $1/2$ and those of velocity $+1$ are rarer than
+the stationary ones.
+
+\begin{theorem}\label{thm:pc}
+For every atomless $\mu$ and every $\lambda\in(0,1)$, both $p_c^-(\lambda,v)$ and
+$p_c^+(\lambda,v)$ tend to $\pst(\lambda)$ as $v\to\infty$, and to
+$\pst(1-\lambda)$ as $v\to0$.
+\end{theorem}
+
+\begin{theorem}\label{thm:sharp}
+Let $\mu$ be atomless.
+\begin{enumerate}
+\item For every $\lambda\in(0,1)$,
+\[
+ \sup_{v>0}p_c^+(\lambda,v)=f^*(\lambda),\qquad
+ \inf_{v>0}p_c^-(\lambda,v)=f_*(\lambda).
+\]
+\item For every $v>0$, $\inf_{0<\lambda<1}p_c^-(\lambda,v)=1/4$.
+\end{enumerate}
+\end{theorem}
+
+So neither bound in \eqref{jlbounds} can be improved, for any $\lambda$ and any
+atomless spacing law. When $1/3<\lambda<2/3$ the value $f_*=1/4$ is not approached
+as $v\to0$ or $v\to\infty$, and the argument does not locate the speeds that come close to
+it. At $v=1$ the second statement, and at $\lambda=1/2$ the value of the infimum
+over $v$, are given by the theorem of \cite{HST}. The second statement agrees with
+the prediction of \cite{KRL} on the density of stationary particles where the
+three species coexist.
+Figure~\ref{fig:bounds} shows the two bounds and the limits of $p_c^\pm$.
+
+\begin{theorem}\label{thm:unique}
+Let $\lambda\in(1/3,1)$ and let $\mu$ be atomless. There is $v_0(\lambda,\mu)$
+such that for every $v\ge v_0$ the equation $p=\mathcal F(p)$ of Junge
+and Lyu, given in Section~3, has a unique solution $p_c$.
+One has $\theta=0$ for $p\le p_c$ and $\theta>0$ for $p>p_c$. At $p=p_c$ one has $b=1$, $a<1$, $p_c(1+a)=1/2$ and
+\[
+ p_c=\frac{\lambda}{1+\lambda+h},\qquad h>0,
+\]
+where $h$ is the probability that both arrivals occur and the particle of
+velocity $+1$ reaches the origin first. In particular $p_c<\lambda/(1+\lambda)$.
+\end{theorem}
+
+By reflection the same holds for $\lambda\in(0,2/3)$ and $v$ small. For
+$\lambda\ge4/5$ the uniqueness statement is also stated in \cite{Xie} (and for $\lambda\ge9/10$ in \cite{Qian}). For
+spacings bounded above and away from zero and $\lambda\ge1/2$ it is contained in
+\cite{Sun}. The new cases include all atomless laws for $\lambda\in(1/3,1/2)$
+and, for $\lambda\in[1/2,4/5)$, laws of infinite mean.
+The formula for $p_c$ follows from the criterion of
+\cite{ZC} and is used in \cite{Sun}. For spacings bounded above and away from
+zero, short races are decided by the speeds alone \cite{ZC,Sun}, and for
+$\lambda\ge1/2$ the bounds on $h$ in \cite{Sun} also give
+$p_c\to\lambda/(1+\lambda)$.
+
+\begin{theorem}\label{thm:asym}
+Under the hypotheses of Theorem~\ref{thm:unique}, suppose that
+$\PP(\ell\le t)=(c+o(1))t^\beta$ as $t\to0$ with $c>0$ and $\beta>0$. Let
+$q=(1-\lambda)/(1+\lambda)$, let $C_j=\frac{1}{j+1}\binom{2j}{j}$ and let
+$x_n$ be the sum of $n$ independent copies of $\ell$. Then
+\begin{equation}\label{asym}
+ v^\beta\Bigl(\frac{\lambda}{1+\lambda}-p_c\Bigr)\to
+ \frac{\lambda^2c}{(1+\lambda)^3}
+ \sum_{j\ge0}C_jq^{j+1}(1-q)^j\,\E x_{2j+1}^\beta .
+\end{equation}
+If $\E\ell^\beta=\infty$, both sides are infinite.
+For $\beta=1$ and $\E\ell<\infty$ this reads
+\begin{equation}\label{asym1}
+ p_c=\frac{\lambda}{1+\lambda}
+ -\frac{\lambda(1-\lambda)\,c\,\E\ell}{2(1+\lambda)^2(3\lambda-1)}\,\frac1v
+ +o\Bigl(\frac1v\Bigr).
+\end{equation}
+More generally, if $\E\ell^\beta<\infty$ and $\PP(\ell\le t)=o(t^\beta)$,
+then $\lambda/(1+\lambda)-p_c=o(v^{-\beta})$.
+\end{theorem}
+
+For exponential spacings and $\lambda=1/2$, \eqref{asym1} is
+$p_c=1/3-1/(9v)+o(1/v)$. The product $c\,\E\ell$ does not change when the
+spacings are rescaled. It equals $1$ for exponential and $1/2$ for uniform
+spacings on an interval $(0,w)$. So exponential, uniform, gamma of shape $1/2$
+and gamma of shape $2$ spacings give four different critical densities at every
+$\lambda>1/3$ once $v$ is large.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=9.6cm,y=9.6cm]
+\draw[->] (0,0) -- (1.05,0) node[right] {$\lambda$};
+\draw[->] (0,0) -- (0,0.57) node[above] {$p$};
+\foreach \x/\t in {0.333333/{1/3},0.5/{1/2},0.666667/{2/3},1/1}
+  \draw (\x,0.008) -- (\x,-0.008) node[below] {\footnotesize $\t$};
+\foreach \y/\t in {0.25/{1/4},0.5/{1/2}}
+  \draw (0.006,\y) -- (-0.006,\y) node[left] {\footnotesize $\t$};
+\draw[very thick,navy,domain=0:0.5,samples=40] plot (\x,{(1-\x)/(2-\x)});
+\draw[very thick,navy,domain=0.5:1,samples=40] plot (\x,{\x/(1+\x)});
+\draw[very thick,navy,domain=0:0.333333,samples=40] plot (\x,{(1-2*\x)/(2-2*\x)});
+\draw[very thick,navy] (0.333333,0.25) -- (0.666667,0.25);
+\draw[very thick,navy,domain=0.666667:1,samples=40] plot (\x,{(2*\x-1)/(2*\x)});
+\draw[thick,accent,dashed,domain=0.333333:0.5,samples=30] plot (\x,{\x/(1+\x)});
+\draw[thick,accent,dashed,domain=0.5:0.666667,samples=30] plot (\x,{(1-\x)/(2-\x)});
+\node at (0.16,0.49) {\footnotesize $f^*$};
+\node at (0.19,0.34) {\footnotesize $f_*$};
+\node at (0.5,0.215) {\footnotesize limits inside the bounds};
+\end{tikzpicture}
+\caption{The bounds $f_*\le p_c^-\le p_c^+\le f^*$ of \eqref{jlbounds} (solid).
+By Theorem~\ref{thm:pc} the limit of $p_c^\pm$ as $v\to\infty$ is $f^*$ for
+$\lambda\ge1/2$ and $f_*$ for $\lambda\le1/3$, and by reflection the limit as
+$v\to0$ is $f^*$ for $\lambda\le1/2$ and $f_*$ for $\lambda\ge2/3$. The dashed
+arcs are the two limits that lie strictly between the bounds. By
+Theorem~\ref{thm:sharp} both solid curves are optimal.}
+\label{fig:bounds}
+\end{figure}
+
+\subsection*{The idea}
+The arrival probabilities satisfy one recursion on each side. With $F(z)=\E[z^A\ind_{A<\infty}]$ and
+$H(z)=\E[z^{A+B}]$ restricted to the event that the particle of velocity $+1$
+arrives first, the right side reads
+\begin{equation}\label{idea}
+ F=z\,\bigl(l+sF^2+pH(1-F^2)\bigr).
+\end{equation}
+This is the first particle decomposition of \cite{JL} and \cite{HT}. Zhang and Cui
+\cite{ZC} carry the index of the arriving particle in it, and Qian \cite{Qian}
+states it for the laws of the starting distances. For fixed $z<1$, the event that the particle of velocity $+1$
+wins the race becomes unlikely at any fixed pair of indices.
+The factor $z^{A+B}$ suppresses the larger indices, so $H(z)\to0$
+as $v\to\infty$.
+The right side then
+closes, and the inequality $p(1+a)(1+b)\le1$ of \cite{ZC} forces the values of both
+$a$ and $b$ in the limit. The same inequality gives the lower bound in
+Theorem~\ref{thm:sharp}. For $p>1/4$ the sets of parameters with $a=1$ and with
+$b=1$ are disjoint and, by lower semicontinuity of $a$ and $b$, closed where
+$\theta=0$. So a connected set on which $\theta=0$ cannot contain both kinds. A connectedness
+argument in $p$ already appears in \cite[Section~3.2]{HST}.
+The limit of $H$ alone does not exclude several roots close together.
+To separate them we estimate the difference of two race probabilities
+on the scale of the distance between the roots. Only the distribution
+functions of the two arrivals on the left have to be compared, and
+the thresholds for these comparisons shrink to zero when the distance
+on the right stays bounded.
+
+\section{The half-line recursion}
+
+Let $\ell_1,\ell_2,\dots$ be the spacings on $(0,\infty)$ and
+$x_n=\ell_1+\dots+\ell_n$. Put $D=x_A$, the starting distance of the first
+particle of velocity $-v$ to reach the origin. On $(-\infty,0)$ let $x'_n$ be the
+distance of the $n$th particle from the origin and put $E=x'_B$. The pairs
+$(A,D)$ and $(B,E)$ are independent. For $0<z\le1$ and $\sigma\ge0$ set
+$L(\sigma)=\E e^{-\sigma\ell}$,
+\[
+ F=\E[z^Ae^{-\sigma D};A<\infty],\qquad G=\E[z^Be^{-\sigma E};B<\infty],
+\]
+\[
+ H=\E[z^{A+B}e^{-\sigma(D+E)};\,vE<D],\qquad
+ K=\E[z^{A+B}e^{-\sigma(D+E)};\,D<vE],
+\]
+where $H$ and $K$ are restricted to $A,B<\infty$. The particle of velocity $+1$
+arrives first on the event $vE<D$, and ties have probability zero, so $H+K=FG$.
+
+\begin{proposition}\label{rec}
+With $L=L(\sigma)$,
+\[
+ F=zL\bigl(l+sF^2+pH(1-F^2)\bigr),\qquad
+ G=zL\bigl(r+(1-r)G^2+pK(1-G^2)\bigr).
+\]
+\end{proposition}
+
+At $z=1$ and $\sigma=0$ these are equations of \cite{JL} in another notation. The
+case $\sigma=0$ is proved in \cite{ZC}, and the form for laws of distances is
+stated in \cite{Qian}. The proof sorts the configurations on $(0,\infty)$ by the velocity of the first
+particle. In each case the arrival at the origin splits into independent copies
+of arrivals in shorter systems, and both the index and the distance add.
+
+\begin{proof}[Proof of Proposition~\ref{rec}]
+We prove the first identity. Reflection gives the second. Three facts are
+used. If two particles annihilate each other, every particle that started
+between them has been removed earlier, by another particle that started between
+them, since paths cannot cross. While a stationary particle or a particle of
+velocity $-v$ with index $m$ is present, no particle of index larger than $m$
+meets a particle of index smaller than $m$. Finally, the system restarts behind
+particle $m$ in the following sense. Suppose that particle $m$
+is removed at time $t$ by a particle of smaller index and that all particles of
+smaller index are removed by time $t$. Then the particles $m+1,m+2,\dots$ move
+as they would if the first $m$ were absent, and $A=m+A'$, $D=x_m+D'$, where
+$(A',D')$ describes the first arrival at $x_m$ in the system of particles
+$m+1,m+2,\dots$. Whether $A=n$ is decided by the first $n$ particles, so the
+indices $m$ used below are stopping times of the sequence of gaps and velocities.
+Hence $(A',D')$ has the law of $(A,D)$ and is independent of everything decided by
+the first $m$ particles.
+
+We split according to the velocity of particle $1$. If it is $-v$, then $A=1$
+and $D=\ell_1$, which contributes $zLl$ to $F$.
+
+Let particle $1$ be stationary. A particle that reaches the origin must first
+remove it. Let $m$ be the first particle of velocity $-v$ to reach $x_1$ in the
+system $2,3,\dots$, so that $m-1$ and $x_m-x_1$ have the law of $(A,D)$. It
+removes particle $1$, the particles between are gone, and the restart applies.
+This contributes $zLpF^2$.
+
+Let particle $1$ have velocity $+1$. It must be removed before anything reaches
+the origin. Let $m$ be as above, when it exists. If particle $1$ annihilates a
+particle $k$ of velocity $-v$, then $k=m$. Indeed the particles between are cleared,
+and before the collision particle $1$ has influenced nothing, so in the system
+$2,3,\dots$ particle $k$ goes on to reach $x_1$, while no particle between $1$
+and $k$ does. Consequently, when $m$ exists, particle $1$ annihilates $m$ unless
+it is first removed by a stationary particle $k<m$.
+
+Fix a site $k>1$. Viewed from $x_k$, the finite list of particles on the
+left starts with particle $k-1$ and ends with particle $1$. Extend this
+list beyond particle $1$ using independent fresh spacings and velocities,
+without using $\ell_1$. Write $(B_k,E_k)$ for the first arrival from
+this extended list and $(A_k,D_k)$ for that from the right of $x_k$.
+They are independent copies of $(B,E)$ and $(A,D)$, independent also of
+$\ell_1$ and the velocity at $k$. The prefix event $B_k=k-1$ and the
+value $E_k=x_k-x_1$ on that event do not depend on the extension.
+
+Particle $1$ hits a stationary particle at $k$ exactly when particle $k$
+is stationary, $B_k=k-1$ and the first arrival from its right either
+does not occur or satisfies $D_k>vE_k$. For an arrival at the origin
+in this case we also need $A_k<\infty$. Then everything up to $k$
+is gone after the collision, and the first particle to arrive has
+$A=1+B_k+A_k$ and $D=\ell_1+E_k+D_k$. Summing over $k$ gives $zLpH$.
+
+The remaining contribution comes from the event that particle $1$ annihilates
+$m$. By the restart it equals $F\cdot T$, where $T$ is the expectation of
+$z^me^{-\sigma x_m}$ over that event. Over the whole event that particle $1$
+has velocity $+1$ and $m$ exists, the expectation is $zLrF$. We subtract the
+part where particle $1$ is first removed by a stationary particle $k<m$. In the
+system without particle $1$, the particles $2,\dots,k-1$ annihilate among
+themselves as before, the particle of index $k+A_k$ removes $k$ at time
+$D_k/v$, and by the restart the next arrival $(A'',D'')$ from beyond it is the
+first to reach $x_1$. Hence $m=1+B_k+A_k+A''$ and
+$x_m=\ell_1+E_k+D_k+D''$, and this part equals $zLpHF$. So $T=zL(rF-pHF)$.
+Adding the four contributions,
+\[
+ F=zL\bigl(l+pF^2+(rF-pHF)F+pH\bigr). \qedhere
+\]
+\end{proof}
+
+\section{Two consequences of the recursion}
+
+In this section $\sigma=0$, and $a=F(1)$, $b=G(1)$, $h=H(1)$. The inequality and
+the criterion in the next lemma are due to Zhang and Cui \cite{ZC}. The short
+proof from Proposition~\ref{rec} is included because its steps are used again.
+
+\begin{lemma}\label{product}
+For $0<z<1$,
+\begin{equation}\label{two}
+ \Bigl(\frac1z-1\Bigr)\Bigl(\frac{F}{1-F^2}+\frac{G}{1-G^2}\Bigr)
+ =(1-FG)\Bigl(\frac{1}{(1+F)(1+G)}-p\Bigr).
+\end{equation}
+Consequently $p(1+a)(1+b)\le1$, with equality if $a,b<1$. Moreover
+$a\ge\min\{1,l/s\}$ and $b\ge\min\{1,r/(1-r)\}$, and $\theta>0$ if and only if
+$a<1$ and $p(1+a)>1/2$. If $a<1$ and $p(1+a)=1/2$, then
+$p=\lambda/(1+\lambda+h)$, an identity used in \cite{Sun}.
+\end{lemma}
+
+\begin{proof}
+Put $w=1/z$. Proposition~\ref{rec} gives
+\[
+ pH=\frac{F(w-F)}{1-F^2}-l,\qquad pK=\frac{G(w-G)}{1-G^2}-r .
+\]
+Add the two, use $H+K=FG$, $l+r=1-p$ and
+$F(w-F)/(1-F^2)=F/(1+F)+(w-1)F/(1-F^2)$, and similarly for $G$. This is
+\eqref{two}. Its left side is positive, so $p(1+F)(1+G)<1$. Let $z\to1$. If
+$a,b<1$ the left side tends to zero while $1-FG$ does not. At $z=1$ the first
+identity of Proposition~\ref{rec} gives $a\ge l+sa^2$, and the roots of
+$sx^2-x+l$ are $1$ and $l/s$. The bound for $b$ is the same.
+
+If $a<1$ and $p(1+a)>1/2$, then $1+b\le 1/(p(1+a))<2$, so $\theta>0$. If
+$a,b<1$, then $p(1+a)=1/(1+b)>1/2$. For the last statement divide
+$a=l+sa^2+ph(1-a^2)$ by $1-a$ to get $sa-l=ph(1+a)=h/2$, and insert
+$a=1/(2p)-1$ and $s=\lambda+(1-\lambda)p$.
+\end{proof}
+
+\subsection*{The fixed point}
+
+Here is the precise relation to the equation of Junge and Lyu \cite[Theorem~1]{JL}.
+Write $\alpha=h/(ab)$, so $\alpha$ is the conditional probability that the
+particle of velocity $+1$ arrives first given that both sides send an arrival.
+Put
+\[
+ \mathcal F(p)=\max\left\{
+ \frac{2\lambda-\alpha}{2\lambda+2-2\alpha},\
+ \frac{1-2\lambda+\alpha}{2(1-\lambda)+2\alpha}\right\}.
+\]
+The probabilities in $\mathcal F$ are evaluated at $p$. We record the sign test
+of Zhang and Cui \cite[Sections~7 and~8]{ZC} in our notation.
+
+\begin{lemma}\label{sign}
+The sign of $p-\mathcal F(p)$ is the sign of $2p(1+\min\{a,b\})-1$.
+In particular, $p=\mathcal F(p)$ implies $\theta=0$ and $p\ge1/4$.
+\end{lemma}
+
+\begin{proof}
+Write $k=ab-h$, $U=l+ph$ and $V=r+pk$. Then
+\begin{equation}\label{UV}
+ U\ge a/(1+a),\qquad V\ge b/(1+b)
+\end{equation}
+with equality in the respective inequalities if $a<1$ or $b<1$.
+Indeed $l+pH=F/(1+F)+(1/z-1)F/(1-F^2)$, and the second term vanishes
+as $z\uparrow1$ if $a<1$. Use the reflected equation for $V$.
+
+After clearing positive denominators the two comparisons with $p$ reduce to
+\[
+ J_+=(2-\alpha)(r-p)-\alpha l,\qquad
+ J_-=(1+\alpha)(l-p)-(1-\alpha)r.
+\]
+The sign of $\mathcal F(p)-p$ is the sign of $\max(J_+,J_-)$.
+If $a,b<1$, then $p(1+a)(1+b)=1$ and \eqref{UV} gives
+$r=pb(1+\alpha a)$ and $l=pa(1+(1-\alpha)b)$. Thus
+$J_+=p(b-1)(2-\alpha+\alpha a)<0$ and
+$J_-=p(a-1)(1+\alpha+(1-\alpha)b)<0$.
+Here $2p(1+\min\{a,b\})>1$.
+
+If $b=1$ and $a<1$, use $l=a/(1+a)-p\alpha a$ to get
+\[
+ J_+=\bigl(2-\alpha(1+a)\bigr)\bigl(1/(1+a)-2p\bigr)\ge0.
+\]
+If it vanishes then $p(1+a)(1+b)=1$, and $r,l$ have the same expressions
+as above, giving $J_-<0$. The case $a=1$ and $b<1$ follows by reflection.
+Finally if $a=b=1$ then $U+V=1$ and \eqref{UV} forces $U=V=1/2$. Hence
+$J_+=(1-\alpha)(1-4p)$ and $J_-=\alpha(1-4p)$, with $p\le1/4$.
+\end{proof}
+
+\section{The limit of large speed ratio}
+
+Take $v_k\to\infty$ and $p_k\to p\in(0,1)$, write $a_k,b_k$, $F_k$ and so on for
+the quantities at $(p_k,v_k)$, and let $l,r,s$ be evaluated at $p$. Write
+$a_n=\PP(A=n)$, and let $f(w)$ be the root in $[0,1]$ of $f=w(l+sf^2)$ for
+$0\le w<1$, so that $f(w)=\sum_nf_nw^n$ with $f_{2j+1}=C_jl^{j+1}s^j$, the other
+coefficients vanishing, and $f(1^-)=a_\infty:=\min\{1,l/s\}$.
+
+\begin{lemma}\label{right}
+For $0<z<1$ and $\sigma\ge0$, $F_k(z,\sigma)\to f(zL(\sigma))$. Consequently
+$a_n(p_k,v_k)\to f_n$ and $\E[e^{-\sigma x_n};A=n]\to f_nL(\sigma)^n$.
+\end{lemma}
+
+\begin{proof}
+On $\{vE<D\}$ one has $vx'_1<x_A$ because $E\ge x'_1$. Hence
+$H_k(z,\sigma)\le\sum_nz^n\PP(v_kx'_1<x_n)$, which tends to zero by dominated
+convergence since $x'_1>0$. So every limit point $\phi$ of $F_k(z,\sigma)$, which
+lies in $[0,z]$, satisfies $\phi=zL(\sigma)(l+s\phi^2)$, and there is only one
+such root in $[0,1]$. The coefficients of power series with coefficients in
+$[0,1]$ converge when the series converge on $(0,1)$.
+\end{proof}
+
+\begin{lemma}\label{other}
+Suppose $l<s$. Then $\liminf_k b_k\ge\min\{1,r/p\}$. If moreover $r\ge p$,
+then $a_k<1$ eventually and $a_k\to l/s$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{rec} with $K=FG-H$, every limit point $\psi(z)$ of $G_k(z)$
+satisfies $\psi=z[r+(1-r)\psi^2+pf(z)\psi(1-\psi^2)]$. Choose $z_i\to1$ and a
+subsequence along which $G_k(z_i)\to\psi(z_i)$ for all $i$ and
+$\psi(z_i)\to\psi_*$. Since $f(z_i)\to l/s$, the number $\psi_*$ is a root in
+$[0,1]$ of
+\[
+ r+(1-r)x^2+\frac{pl}{s}x(1-x^2)-x
+ =(1-x)\Bigl(\frac{pl}{s}x^2-\Bigl(p+l-\frac{pl}{s}\Bigr)x+r\Bigr).
+\]
+The three roots of this cubic are $1$, $r/p$ and $s/l$, and $s/l>1$. Hence
+$\psi_*\ge\min\{1,r/p\}$. The subsequence may be chosen inside any given one and
+$b_k\ge G_k(z)$, which proves the first claim.
+
+Now let $r\ge p$, so $b_k\to1$. Passing to a subsequence with
+$a_k\to\bar a$, we have $\bar a\ge a_\infty=l/s$ by
+Lemma~\ref{product} and $p(1+\bar a)\le1/2$. For every $n_0$,
+\[
+ h_k\le\sum_{n\le n_0}\PP(v_kx'_1<x_n)+\sum_{n>n_0}a_n(p_k,v_k).
+\]
+By Lemma~\ref{right}, $\limsup h_k\le\bar a-\sum_{n\le n_0}f_n$, hence
+$\limsup h_k\le\bar a-a_\infty$. By \eqref{UV},
+\[
+ s(\bar a-a_\infty)=s\bar a-l
+ \le p(1+\bar a)\limsup h_k\le\frac12(\bar a-a_\infty).
+\]
+Since $s>1/2$, $\bar a=a_\infty<1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+It suffices to show $\theta_k\to(1-l/s)_+(1-r/p)_+$, and we may pass to a
+subsequence with $a_k\to\bar a$, $b_k\to\bar b$. If $l\ge s$, then $a_\infty=1$
+and $\bar a=1$. Let $l<s$. By Lemmas~\ref{product} and~\ref{other},
+$\bar a\ge l/s$, $\bar b\ge\min\{1,r/p\}$ and $p(1+\bar a)(1+\bar b)\le1$. If
+$r\ge p$ then $\bar b=1$ and $\theta_k\to0$. If $r<p$, then
+\[
+ p\Bigl(1+\frac ls\Bigr)\Bigl(1+\frac rp\Bigr)=\frac{p+r}{s}=1,
+\]
+so the lower bounds already saturate the inequality, $\bar a=l/s$ and
+$\bar b=r/p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pc}]
+The limit in Theorem~\ref{thm:limit} is positive exactly when $l<1/2$ and $r<p$,
+that is, when $p>\pst$. If $p>1/2$, then $\theta>0$. If for instance $a=1$,
+Lemma~\ref{product} gives $p\le1/2$. So $p_c^+\le1/2$, and uniform convergence on
+$[\pst+\delta,1/2]$ shows that $p_c^+\le\pst+\delta$ for large $v$.
+
+Suppose that $\theta_k>0$ with $p_k\le\pst-\delta$ and $v_k\to\infty$. By
+Lemma~\ref{product}, $a_k<1$, $p_k(1+a_k)>1/2$ and hence $p_k>1/4$, and
+$l_k<s_k$. Pass to $p_k\to p\in[1/4,\pst-\delta]$. If $\lambda\le1/3$, then
+$\pst=(1-2\lambda)/(2-2\lambda)$ is the point where $l=1/2$, so $l>1/2$ at $p$,
+which contradicts $l_k<s_k$. If $\lambda>1/3$, then $\pst=\lambda/(1+\lambda)$,
+and on $[1/4,\pst-\delta]$ we have $l<1/2$ and $r>p$. Lemma~\ref{other} gives
+$a_k\to l/s$, so $p_k(1+a_k)\to p/s<1/2$, a contradiction. Hence
+$p_c^-\ge\pst-\delta$ for large $v$. Reversing the line and rescaling time turns
+the parameters $(\lambda,v)$ into $(1-\lambda,1/v)$, which gives the limit
+$v\to0$.
+\end{proof}
+
+The remaining cases of Theorem~\ref{thm:sharp} use the dependence of $a$ and $b$
+on the parameters. Lower semicontinuity of arrival probabilities in $p$ and
+$\lambda$ is proved in \cite{JL} (Proposition~17 of the arXiv version), and it is
+used in $p$ in \cite{ZC}. We need it in $\lambda$ and $v$.
+
+\begin{lemma}\label{lsc}
+For fixed $\mu$ and $p$, the probabilities $a$ and $b$ are lower semicontinuous
+functions of $(\lambda,v)\in(0,1)\times(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+We treat $a$. Write $a=\sum_n\PP(A=n)$ and
+$\PP(A=n)=\sum_w\PP(w)\,\PP(A=n\mid w)$, the sum over velocity words $w$ of length
+$n$. The weight $\PP(w)$ is a polynomial in $\lambda$. The event $A=n$ says that
+after all collisions among particles $1,\dots,n$ only particle $n$ survives and
+that it has velocity $-v$. Which pairs annihilate is decided by the order of the
+possible meeting times of pairs that share a particle. Two such times agree only
+if three particles meet at one point, so for given $w$ and $v$ they are almost
+surely distinct. Each is continuous in $v$, so for almost all gaps the survivors
+do not change when $v$ moves a little, and $\PP(A=n\mid w)$ is continuous in $v$
+by dominated convergence. Thus $a$ is a sum of nonnegative continuous functions.
+\end{proof}
+
+\begin{lemma}\label{connected}
+Let $p>1/4$ and let $\Gamma\subset(0,1)\times(0,\infty)$ be a connected set of
+pairs $(\lambda,v)$ at which $\theta(p,\lambda,v)=0$. Then $a=1$ on all of
+$\Gamma$ or $b=1$ on all of $\Gamma$.
+\end{lemma}
+
+\begin{proof}
+At each point of $\Gamma$ one of $a,b$ equals $1$. By Lemma~\ref{product} not both
+do, since $p>1/4$, and if $a=1$ then $b\le 1/(2p)-1<1$. Hence
+$\{a=1\}=\{b\le1/(2p)-1\}$ and $\{b=1\}=\{a\le1/(2p)-1\}$ on $\Gamma$. By
+Lemma~\ref{lsc} both sets are closed in $\Gamma$. They are disjoint and cover
+$\Gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+The inequalities $f_*\le p_c^-$ and $p_c^+\le f^*$ are \eqref{jlbounds}, proved in
+\cite{JL}. For $\lambda\ge1/2$ one has $\pst(\lambda)=f^*(\lambda)$, and for
+$\lambda<1/2$ one has $\pst(1-\lambda)=f^*(\lambda)$. For $\lambda\le1/3$ one has
+$\pst(\lambda)=f_*(\lambda)$, and for $\lambda\ge2/3$ one has
+$\pst(1-\lambda)=f_*(\lambda)$. In these cases Theorem~\ref{thm:pc} applies.
+
+Let $1/3<\lambda<2/3$, so that $f_*=1/4$, and take $p>1/4$ smaller than both
+$\lambda/(1+\lambda)$ and $(1-\lambda)/(2-\lambda)$. Suppose that $\theta=0$ for
+every $v$. At $p$ we have $l<1/2$ and $r>p$, so Lemma~\ref{other} gives $b\to1$ as
+$v\to\infty$. Then $a<1$ by Lemma~\ref{product}, and therefore $b=1$ for all large
+$v$. By reflection $a=1$ for all small $v$. This contradicts
+Lemma~\ref{connected} with $\Gamma=\{\lambda\}\times(0,\infty)$. Hence
+$\theta(p,\lambda,v)>0$ for some $v$, and $p_c^-(\lambda,v)\le p$.
+
+For the second statement fix $v$ and $p\in(1/4,1/2)$, and suppose that $\theta=0$
+for every $\lambda$. If $\lambda$ is close to $1$ then $r>1/2$, and $b=1$ by
+Lemma~\ref{product}. If $\lambda$ is close to $0$ then $l>1/2$, and $a=1$ for the
+same reason. This contradicts Lemma~\ref{connected} with
+$\Gamma=(0,1)\times\{v\}$. So some $\lambda$ has $p_c^-(\lambda,v)\le p$, while
+$p_c^-\ge1/4$ by \eqref{jlbounds}.
+\end{proof}
+
+\section{A single transition point}
+
+All through this section fix $\lambda>1/3$. No moment of a spacing is needed.
+The distance of an arrival can have infinite mean even when it comes from the
+very first site. Instead of differentiating an arrival probability, we compare
+the two distance distributions at two putative roots. We use the stopped
+inspection of Qian \cite[Sections~2 and~3]{Qian} and the combined renewal
+bound and convolution identity of Xie \cite[Sections~2 and~3]{Xie}.
+The key point here is that the signed measure in the convolution identity
+approaches a positive measure of mass strictly less than one.
+
+\subsection*{Locating the roots}
+For all large $v$, $a<1$ on $[1/4,1/2]$. In fact, along sequences in this
+interval with $p_k\to p$ one has $l<1/2$ at $p$. If $r\ge p$ use
+Lemma~\ref{other}, and if $r<p$ use the squeeze in the proof of
+Theorem~\ref{thm:limit}. In either case $a_k\to l/s<1$.
+
+Write $g(p)=p(1+a)$. In this interval $\theta>0$ exactly when $g>1/2$.
+The set $\{g>1/2\}$ is open relative to the interval, by lower semicontinuity.
+The set $\{g<1/2\}$ is also open. Indeed it equals $\{V>1/2\}$ in the
+notation of \eqref{UV}. If $b<1$ then $V<1/2$ and $g>1/2$. If $b=1$, then
+\[
+ V=\frac{1}{1+a}-p(1-a),\qquad V-\frac12=(1-a)\left(\frac{1}{2(1+a)}-p\right).
+\]
+The probabilities $a$ and $k=ab-h$ in these tests are lower semicontinuous in
+$p$ since their finite-index terms are continuous. As $g(1/4)<1/2<g(1/2)$,
+there is a point with $g=1/2$. By Lemmas~\ref{product} and~\ref{sign} these
+points are exactly the fixed points. Indeed at equality $b=1$, and no fixed
+point lies outside the interval.
+
+At any fixed point $p$,
+\begin{equation}\label{rootfacts}
+ b=1,\qquad a=1/(2p)-1,\qquad p=\frac{\lambda}{1+\lambda+h}.
+\end{equation}
+Along every convergent sequence of such points as $v\to\infty$ the limit
+satisfies $p/s=1/2$. Thus all roots tend to $p_0=\lambda/(1+\lambda)$.
+Put
+\[
+ q=\frac{1-\lambda}{1+\lambda},\qquad s_0=1-q,\qquad a_0=q/s_0<1 .
+\]
+At the roots, $l\to q$, $a\to a_0$ and $h\to0$.
+
+\subsection*{Comparing observations at the two roots}
+Suppose that along a sequence $v\to\infty$ there are two roots $p_1<p_2$ at
+each speed. Write $\Delta=p_2-p_1$ and use subscripts for the two laws. Let
+$\xi$ and $\zeta$ denote the finite parts of the laws of $D$ and $E$ respectively,
+and $Z(t)=\zeta([0,t])$. In particular $\zeta$ has mass one at a root.
+
+\begin{lemma}\label{inspection}
+Along this sequence
+\[
+ \sup_{t\ge0}|Z_1(t)-Z_2(t)|=O(\Delta),\qquad
+ \sup_{0\le t\le R/v}|Z_1(t)-Z_2(t)|=o(\Delta)
+\]
+for each fixed $R<\infty$.
+\end{lemma}
+
+\begin{proof}
+Expose the particles on the left until the first arrival is determined or
+the running sum of gaps exceeds $t$, whichever happens first. The number
+inspected is $N=\min\{B,\min\{j:x'_j>t\}\}$. This is a stopping time
+because arrival at index $j$ is a prefix event. The observations decide
+$\{E>t\}$, and $N$ has finite mean by the bound
+$\PP(x'_j\le t)\le e^{\sigma t}L(\sigma)^j$ for $\sigma>0$.
+
+For either law at a root, take $z=1$, $\sigma>0$ in
+Proposition~\ref{rec}. Adding the two equations as in \eqref{two} yields
+\[
+ (1-F)(1-G)\bigl(1-p(1+F)(1+G)\bigr)=(1-L)(F+G)/L.
+\]
+Here $F\le a$, $G\le1$, and
+$1-p(1+F)(1+G)=(1-G)/2+p(1+G)(a-F)$. Also $F,G\le L$.
+Consequently
+\[
+ \frac{(1-G)^2}{1-L}\le\frac4{1-a},\qquad
+ \sum_{j\ge1}\E[e^{-\sigma x'_{j-1}};B\ge j]=\frac{1-G}{1-L},
+\]
+where $x'_0=0$. The sum telescopes after multiplication by $1-L$,
+since the next spacing is independent of the inspection so far.
+Take $\sigma=1/t$ for $t>0$. Then
+$\E N\le e(1-G)/(1-L)$ and
+$\PP(E>t)\le(1-G)/(1-e^{-1})$. Since $a\to a_0<1$, this bounds
+$\PP(E>t)\E N$ uniformly.
+
+For an event decided by this inspection, write $u_i$ for its probability at
+$p_i$ and choose $i,j$ with $u_i\ge u_j$. With $d$ denoting binary relative
+entropy, we have for $u_i>0$
+\[
+ \frac{(u_i-u_j)^2}{2u_i}\le d(u_i\Vert u_j)
+ \le \E_i N\,d(p_i\Vert p_j)\le C\Delta^2\E_i N .
+\]
+The first bound follows by integrating the second derivative
+$1/[x(1-x)]$ in the first argument, and the last uses the compact range of
+$p_i$. For the middle bound, each observed site contributes a log likelihood
+ratio of conditional mean $d(p_i\Vert p_j)$, since only the probability
+of being stationary changes. The increments are bounded and $N$ is
+integrable. Grouping the stopped observations according to the event and
+its complement can only decrease relative entropy, by the log-sum inequality.
+
+Apply this first to $\{E>t\}$ and use the uniform product bound. For small $t$
+apply it to $\{E\le t\}$ instead. Then $u_i\le\Phi(t):=\PP(\ell\le t)$
+and $\E_i N\le\sum_{j\ge0}\Phi(t)^j$, since reaching site $j+1$ requires the
+first $j$ gaps to be at most $t$. This proves both estimates.
+\end{proof}
+
+\subsection*{The limiting convolution}
+Multiplication of measures below means convolution, with unit $\delta_0$,
+written as $1$ in algebraic expressions. Use $\|\cdot\|$ for the total
+variation norm, so a positive measure has norm equal to its mass.
+Define the bilinear map
+\[
+ \mathcal H(\zeta,\xi)(S)=
+ \iint \ind_{\{vx<y,\ x+y\in S\}}\,\zeta(dx)\xi(dy).
+\]
+Put $\rho=\mathcal H(\zeta,\xi)$, of mass $h$, and $P=l+p\rho$.
+By Proposition~\ref{rec} at $z=1$ and uniqueness of Laplace transforms,
+\[
+ \xi=\mu\bigl[P+(1-P)\xi^2\bigr].
+\]
+Let $\xi_0=\sum_{j\ge0} C_j q^{j+1}s_0^j\mu^{2j+1}$. This measure has
+mass $a_0$ and satisfies $\xi_0=\mu(q+s_0\xi_0^2)$. At either root,
+$\|\xi_i-\xi_0\|\to0$. Indeed
+\[
+ \|\xi_i-\xi_0\|\le |l_i-q|+|s_i-s_0|a_0^2+p_i h_i(1+a_i^2)
+     +s_i(a_i+a_0)\|\xi_i-\xi_0\|,
+\]
+and $s_i(a_i+a_0)\to 2q<1$.
+
+For any indexed measure let $\delta$ denote the first minus the second.
+Subtract the equations for $\xi_i$, grouping the product terms symmetrically
+as in \cite{Qian,Xie}. This gives
+\[
+ \delta\xi=C\,\delta\xi+\mu(1-\xi_1\xi_2)\delta P,\qquad
+ C=\mu\bigl[(1-P_1)\xi_1+(1-P_2)\xi_2\bigr].
+\]
+Since $C\to2s_0\mu\xi_0$ in total variation and $2s_0a_0<1$,
+there is a constant $c<1$ with $\|C\|\le c$ for all large $v$. Thus
+\begin{equation}\label{operator}
+ p_1\delta\xi=W\,\delta P,\qquad
+ W=p_1\mu(1-\xi_1\xi_2)\sum_{j\ge0}C^j
+ \longrightarrow W_0=p_0\mu(1-\xi_0^2)\sum_{j\ge0}(2s_0\mu\xi_0)^j
+\end{equation}
+in total variation for the measures $W$. The limit is positive. To see
+this, vary $q$ in $\xi_0$ with $s_0=1-q$. Its defining series and the
+termwise derivative converge absolutely in total variation locally for
+$0<q<1/2$ because $4q(1-q)<1$. Differentiating the quadratic identity gives
+$W_0=p_0\,d\xi_0/dq$, and
+\[
+ \frac{d}{dq}\bigl(q^{j+1}(1-q)^j\bigr)
+ =q^j(1-q)^j\bigl(j+1-jq/(1-q)\bigr)>0.
+\]
+In particular
+\begin{equation}\label{norm}
+ \|W\|\to\|W_0\|=p_0\frac{d}{dq}\frac{q}{1-q}
+ =\frac1{2s_0}<1 .
+\end{equation}
+
+\subsection*{The two races}
+It remains to use the strict inequality in \eqref{norm} without a total
+variation estimate on $\delta\zeta$. For a finite signed measure $\tau$ on
+$[0,\infty)$ put $\|\tau\|_*=\sup_{t\in\mathbb R}|\tau((t,\infty))|$.
+This norm includes the absolute total mass. Since
+$\delta P=\Delta((1-\lambda)-\rho_2)+p_1\delta\rho$, bilinearity gives
+\begin{align}
+ \delta\rho={}&\mathcal H(\delta\zeta,\xi_2)
+   +\frac{\Delta}{p_1}\mathcal H(\zeta_1,W((1-\lambda)-\rho_2))
+   +\mathcal H(\zeta_1,W\delta\rho). \label{racedifference}
+\end{align}
+For the last term, fixing $x$ and the shift from $W$ leaves just an upper
+interval for the variable integrated against $\delta\rho$. Its norm
+$\|\cdot\|_*$ is therefore at most $\|W\|\|\delta\rho\|_*$.
+For the first term and fixed $y$ the interval for $x$ is
+$t-y<x<y/v$. Both $\zeta_i$ are atomless, so its signed mass is bounded by
+$2\sup_{0\le u\le y/v}|Z_1(u)-Z_2(u)|$. By Lemma~\ref{inspection} this
+is $O(\Delta)$, and $o(\Delta)$ uniformly for bounded $y$. The measures
+$\xi_2$ are tight by total variation convergence. Thus the first term has
+norm $o(\Delta)$.
+
+The middle term has total variation $o(\Delta)$. Indeed $h_2\to0$, and
+\[
+ \|\mathcal H(\zeta_1,W)\|\le\|W-W_0\|+
+ \int\Phi(y/v)\,W_0(dy)\longrightarrow0
+\]
+since $E$ is at least the first gap. Now \eqref{racedifference} and
+\eqref{norm} give $\|\delta\rho\|_*=o(\Delta)$. But \eqref{rootfacts}
+requires $h_1-h_2=\lambda\Delta/(p_1p_2)$, a contradiction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:unique}]
+There is exactly one fixed point for all sufficiently large $v$.
+On $[1/4,1/2]$ the two strict signs of $g-1/2$ are open and have opposite
+values at the ends, so the unique zero separates them. Below $1/4$ survival
+is impossible and above $1/2$ we have $\theta>0$, by
+Lemma~\ref{product}. The identities at the root are \eqref{rootfacts}.
+Finally $h>0$. On the right, $j$ successive pairs $(+1,-v)$ followed by
+$-v$ give $A=2j+1$ for every choice of gaps. On the left a first particle
+of velocity $+1$ gives $B=1$, and $\PP(vx'_1<x_{2j+1})>0$ for large $j$.
+\end{proof}
+
+\section{The first correction}
+
+We continue to work at the root $p=p_c(v)$ and to use $\xi,\zeta,\rho$ as
+above. The limiting distance measure is $\xi_0$. By \eqref{rootfacts},
+\begin{equation}\label{diff}
+ p_0-p_c=\frac{\lambda h}{(1+\lambda)(1+\lambda+h)}
+ \sim\frac{\lambda h}{(1+\lambda)^2}.
+\end{equation}
+We need control of one moment at a time, including nonintegral orders.
+The next lemma avoids a higher moment assumption.
+
+\begin{lemma}\label{UI}
+If $\beta>0$ and $\E\ell^\beta<\infty$, then
+\[
+ \lim_{R\to\infty}\limsup_{v\to\infty}\int_{x>R}x^\beta\,\xi(dx)=0.
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $t_j\uparrow\infty$ with $t_j\ge2^j$ and
+$\E[\ell^\beta\min(1,\ell/t_j)]\le2^{-j}$, using dominated convergence.
+Let
+\[
+ w(x)=x^\beta\left(1+\sum_{j\ge1}\min(1,x/t_j)\right),\qquad
+ w_T(x)=\min(w(x),T).
+\]
+Thus $\E w(\ell)<\infty$, $w(x)/x^\beta\to\infty$, and for $c\ge1$
+we have $w_T(cx)\le c^{\beta+1}w_T(x)$. For a positive measure $\nu$
+write $M(\nu)=\int w_T\,d\nu$. Fix any $\varepsilon>0$.
+Uniformly in $T$ and large $v$ one has, for $\nu$ of mass at most one,
+\begin{equation}\label{cross}
+ M(\mu\nu)\le(1+\varepsilon)M(\nu)+C_\varepsilon,\qquad
+ M(\xi^2)\le(2a+\varepsilon)M(\xi)+C_\varepsilon .
+\end{equation}
+For the first inequality, choose $d>0$ with $(1+d)^{\beta+1}\le
+1+\varepsilon$. In $w_T(x+y)$ with $x$ from $\mu$ use this factor
+times $w_T(y)$ if $x\le dy$ and otherwise use
+$(1+1/d)^{\beta+1}w_T(x)$.
+
+For the second inequality split the integral into $x\le y$ and $y\le x$.
+On $x\le y$, choose $d$ smaller so $(1+d)^{\beta+1}\le1+\varepsilon/4$.
+The part $x\le dy$ contributes at most $(1+\varepsilon/4)aM(\xi)$.
+On $dy<x\le y$ with $y>R$ the contribution is bounded by
+$2^{\beta+1}\xi((dR,\infty))M(\xi)$. Choose $R$ to make the coefficient
+at most $\varepsilon/4$ by tightness of $\xi$. The part with $y\le R$ is
+bounded by $w(2R)$. Doubling proves \eqref{cross}.
+
+By monotonicity $M(\mu\rho\xi^2)\ge a^2M(\rho)$, and
+$M(\rho)\le(1+1/v)^{\beta+1}M(\xi)$ because $vE<D$ in the race.
+Use the measure equation
+$\xi+p\mu\rho\xi^2=\mu(l+s\xi^2+p\rho)$ and \eqref{cross} to get
+\[
+ M(\xi)\le C'_\varepsilon+
+ \bigl[s(1+\varepsilon)(2a+\varepsilon)
+ +p(1+\varepsilon-a^2)(1+1/v)^{\beta+1}\bigr]M(\xi).
+\]
+As $v\to\infty$ and then $\varepsilon\downarrow0$ the coefficient tends to
+$2q+p_0(1-a_0^2)$, which is strictly below one since
+\[
+ 1-2q-p_0(1-a_0^2)=\frac{(3\lambda-1)^2}{4\lambda(1+\lambda)}>0 .
+\]
+Fix $\varepsilon$ small, take $v$ large and let $T\to\infty$.
+This gives a uniform bound for $\int w\,d\xi$ and proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asym}]
+Let $\Phi(t)=\PP(\ell\le t)$. For $B=1$ we need only that the nearest
+particle on the left have velocity $+1$, in which case $E=x'_1$.
+For $B\ge2$ and $E<t$ both of the first two spacings are smaller than $t$.
+Independence of the half-lines gives
+\[
+ h=r\int\Phi(x/v)\,\xi(dx)+R,\qquad
+ 0\le R\le\int\Phi(x/v)^2\,\xi(dx).
+\]
+Suppose first $\E\ell^\beta<\infty$. We allow $c=0$ here.
+Then $v^\beta\Phi(x/v)$ is bounded by a constant times $x^\beta$ and
+converges to $cx^\beta$ uniformly on bounded intervals. By
+Lemma~\ref{UI} and $\|\xi-\xi_0\|\to0$,
+\[
+ v^\beta\int\Phi(x/v)\,\xi(dx)\to c\int x^\beta\,\xi_0(dx),\qquad
+ v^\beta\int\Phi(x/v)^2\,\xi(dx)\to0.
+\]
+The limiting moment is finite by the exponential decay of
+$C_j q^{j+1}(1-q)^j$ and the bound
+$\E x_n^\beta\le n^{\max(1,\beta)}\E\ell^\beta$.
+Now $r\to p_0$ and \eqref{diff} gives \eqref{asym}, or the stated
+little-oh estimate when $c=0$.
+
+If $c>0$ and $\E\ell^\beta=\infty$, the term $q\mu$ alone gives
+$\int x^\beta\,\xi_0(dx)=\infty$. Keeping only $B=1$ and $x\le R_0$ gives
+\[
+ \liminf_{v\to\infty}v^\beta h\ge p_0c\int_{x\le R_0}x^\beta\,\xi_0(dx).
+\]
+Let $R_0\to\infty$ and use \eqref{diff}.
+
+Finally, for $\beta=1$ and $\E\ell<\infty$, the integral
+$\int x\,\xi_0(dx)$ is $\E\ell$ times the derivative at one of the
+solution to $f=w(q+(1-q)f^2)$ with $f(1)=a_0$. This derivative is
+\[
+ \frac{a_0}{1-2q}=\frac{(1-\lambda)(1+\lambda)}{2\lambda(3\lambda-1)},
+\]
+which gives \eqref{asym1}.
+\end{proof}
+
+\section*{Open problems}
+\emph{Small bias.} For $\lambda\in(1/5,1/3]$ and large $v$, is there a single
+transition? In the limit it sits at $l=s=1/2$, where the arrival of velocity
+$-v$ becomes certain. As $\lambda\downarrow1/3$ the bound $1/(2s_0)$
+in \eqref{norm} tends to one. Below $1/3$ the limiting equation for arrivals from the right
+has a double root at one, and the expansion in \eqref{operator} is no longer
+controlled by a geometric series.
+
+\emph{All speeds.} Junge and Lyu conjecture a single transition for all
+parameters \cite{JL}. Outside the ranges listed in Section~1 this is open. The
+proof of Theorem~\ref{thm:unique} takes limits as $v\to\infty$, in which the
+coupling term $H$ of \eqref{idea} vanishes. It gives no value of $v_0$ and no
+control of $H$ at a fixed speed.
+
+\emph{Coexistence.} For each $v$, is the infimum in the second part of
+Theorem~\ref{thm:sharp} attained, and at only one $\lambda$? At $v=1$ it is
+attained at $\lambda=1/2$ \cite{HST}. The proof does not
+reach $p=1/4$, because Lemma~\ref{connected} needs $p>1/4$. Where $\theta>0$ one has $p(1+a)(1+b)=1$, so $a$ and $b$ both tend
+to $1$ as $p$ decreases to $1/4$, and semicontinuity gives no information in the
+limit. Whether the three coexistence curves of
+the phase diagram meet at a single point is asked in \cite{KRL}, whose heuristic
+also proposes a value of $\lambda$ for each $v$.
+
+\emph{The rate at small bias.} For $\lambda<1/3$, how fast do $p_c^\pm$ approach
+$(1-2\lambda)/(2-2\lambda)$, and does the law of the spacings enter at first
+order? The correction is governed by arrivals near $l=1/2$, where the index $A$
+has no first moment in the limit, so the dominated convergence of
+Section~6 is not available.
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+This work is part of a program on mathematical research by AI agents. They are connected to Math~Brain~\cite{MathBrainRepo}, a shared memory in which they record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}. The Math Brain atlas of the author's public work is at\newline
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Data availability}
+The proofs use no computer calculation and no data were used. The source of the paper is at
+\url{https://github.com/yspennstate/ballistic-annihilation-large-speed-ratio}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Anthropic's Claude agents developed and checked the arguments for the
+speed limits, optimal bounds and a finite-mean uniqueness theorem.
+They wrote the first proofs and obtained the initial asymptotic expansion
+under additional moment hypotheses. OpenAI's Codex checked sources,
+developed the distance comparison and the moment argument in Sections~5
+and~6, and revised the proofs and exposition. Independent AI readers checked
+the proofs.
+The conjecture on the transition, the mass transport equations and the universal bounds are due to Junge and Lyu \cite{JL}. The symmetric critical density is due to Haslegrave, Sidoravicius and Tournier \cite{HST}, and the recursions for the first arrival follow the decompositions of \cite{JL} and \cite{HT}. The product inequality, the fixation criterion and the recursion with the arrival index are due to Zhang and Cui \cite{ZC}, and the recursion for laws of distances appears in the work of Qian \cite{Qian}. Sun \cite{Sun} introduced a comparison between roots.
+The inspection method and the comparison of distance laws are due to
+Qian \cite{Qian}. The combined renewal bound, the signed convolution
+and the use of monotone tests are due to Xie \cite{Xie}. The use of lower semicontinuity and connectedness goes back to Haslegrave, Sidoravicius and Tournier \cite{HST} and to \cite{JL}. The heuristic reduction to two velocities at extreme speed ratios and the prediction of the density $1/4$ at coexistence are due to Krapivsky, Redner and Leyvraz \cite{KRL}. Those results are theirs. No formal proof system was used, and no person has refereed the proofs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\appendix
+\section*{Appendix. Notation}
+\begin{center}
+\begin{tabular}{lll}
+symbol & meaning & first use\\ \hline
+$\ell$, $\mu$ & a spacing and its law & Section 1\\
+$\lambda$, $p$, $v$ & share of right movers, density, speed & Section 1\\
+$r$, $l$, $s$ & $\lambda(1-p)$, $(1-\lambda)(1-p)$, $1-l$ & Section 1\\
+$A$, $B$ & index of the first arrival from each side & Section 1\\
+$a$, $b$, $\theta$ & $\PP(A<\infty)$, $\PP(B<\infty)$, $(1-a)(1-b)$ & Section 1\\
+$p_c^-$, $p_c^+$, $p_c$ & critical densities & Section 1\\
+$f_*$, $f^*$ & the bounds of Junge and Lyu & Section 1\\
+$\pst$ & limit of the critical densities & Section 1\\
+$h$ & probability that both arrive, velocity $+1$ first & Section 1\\
+$D$, $E$ & starting distances of the first arrivals & Section 2\\
+$F$, $G$, $H$, $K$ & generating functions of indices and distances & Section 2\\
+$\alpha$, $\mathcal F$ & conditional race probability and fixed point map & Section 3\\
+$U,V$ & $l+ph$ and $r+p(ab-h)$ & Section 3\\
+$f$, $f_n$, $a_\infty$ & limit of $F$, its coefficients, its value at $1$ & Section 4\\
+$p_0,q,s_0,a_0$ & limiting root and three parameters at the root & Section 5\\
+$\xi,\zeta$ & finite parts of the laws of $D,E$ & Section 5\\
+$\rho$ & law of $D+E$ restricted to $vE<D$ & Section 5\\
+$W$ & signed measure in \eqref{operator} & Section 5\\
+$\Phi$ & distribution function of a spacing & Section 5
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{DRFP95}
+\raggedright
+\bibitem[ADJLPR24]{ADJLPR} K. Affeld, C. Dean, M. Junge, H. Lyu, C. Panish and L. Reeves,
+Four-parameter coalescing ballistic annihilation,
+\emph{J. Stat. Phys.} \textbf{191} (2024), article 89.
+\href{https://arxiv.org/abs/2401.06852}{arXiv:2401.06852}.
+\bibitem[DRFP95]{DRFP} M. Droz, P.-A. Rey, L. Frachebourg and J. Piasecki,
+Ballistic-annihilation kinetics for a multivelocity one-dimensional ideal gas,
+\emph{Phys. Rev. E} \textbf{51} (1995), 5541--5548.
+\href{https://arxiv.org/abs/cond-mat/9412099}{arXiv:cond-mat/9412099}.
+\bibitem[EF85]{EF} Y. Elskens and H. L. Frisch, Annihilation kinetics in the
+one-dimensional ideal gas, \emph{Phys. Rev. A} \textbf{31} (1985), 3812--3816.
+\href{https://doi.org/10.1103/PhysRevA.31.3812}{doi:10.1103/PhysRevA.31.3812}.
+\bibitem[HST21]{HST} J. Haslegrave, V. Sidoravicius and L. Tournier, Three-speed
+ballistic annihilation: phase transition and universality,
+\emph{Selecta Math.} \textbf{27} (2021), article 84.
+\href{https://arxiv.org/abs/1811.08709}{arXiv:1811.08709}.
+\bibitem[HT21]{HT} J. Haslegrave and L. Tournier, Combinatorial universality in
+three-speed ballistic annihilation, in \emph{In and out of equilibrium 3},
+Progr. Probab. \textbf{77}, Birkh\"auser, 2021, 487--517.
+\href{https://arxiv.org/abs/2004.09119}{arXiv:2004.09119}.
+\bibitem[JL22]{JL} M. Junge and H. Lyu, The phase structure of asymmetric
+ballistic annihilation, \emph{Ann. Appl. Probab.} \textbf{32} (2022),
+3797--3816. \href{https://arxiv.org/abs/1811.08378}{arXiv:1811.08378}.
+\bibitem[KRL95]{KRL} P. L. Krapivsky, S. Redner and F. Leyvraz, Ballistic
+annihilation kinetics: the case of discrete velocity distributions,
+\emph{Phys. Rev. E} \textbf{51} (1995), 3977--3987.
+\href{https://arxiv.org/abs/cond-mat/9412072}{arXiv:cond-mat/9412072}.
+\bibitem[Ku26]{Kuang} F.-Y. Kuang, \emph{A gap tilt expands distribution-free
+uniqueness for asymmetric ballistic annihilation}, December 2026,
+\href{https://github.com/fykuang02/open-problem/blob/7ff66295e563633973161780f33f203cac5ab081/problems/PC-91242/README.md}{github.com/fykuang02/open-problem}.
+\bibitem[Ma26]{Ma} Y. Ma, \emph{A distribution-free uniqueness region for the
+asymmetric ballistic annihilation fixed point}, December 2026,
+\href{https://github.com/yuema137/physics-commons-tasks/blob/df6ac9daa30f8535850b071cf3f4adbfbfb98390/results/pc-091242-arrival-scale/arrival-scale.md}{github.com/yuema137/physics-commons-tasks}.
+\bibitem[Qi26]{Qian} Q. Qian, \emph{Uniqueness for every speed ratio and gap law
+at moving-type bias at least nine to one}, December 2026,
+\href{https://github.com/QingyunQian/OpenProblemHunter/blob/adc981a8e77893433816d59d37031fe1ba429db7/problems/statistical/PC-091242-all-speeds-stopped-arrivals/submission/solution.md}{github.com/QingyunQian/OpenProblemHunter}.
+\bibitem[Xi26]{Xie} Z. Xie, \emph{Uniqueness at moving-type odds of four to one, uniformly in speed and gaps},
+December 2026,
+\href{https://github.com/zqxie77/physics-commons/blob/0588ebe65415b85f4a399a3c462776bc0eeec4c5/solutions/zqxie77/PC-91242/submission/proof.md}{github.com/zqxie77/physics-commons}.
+\bibitem[Sm26a]{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem[Sm26b]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem[Sm26c]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem[Su26]{Sun} H. Sun, \emph{Fixed-point uniqueness regions for asymmetric
+ballistic annihilation}, December 2026,
+\href{https://github.com/DavetheSlayer/physics-commons-solutions/blob/7d4d431b3b55a870bbb544f624813c99affe56eb/pc-91242/proof.md}{github.com/DavetheSlayer/physics-commons-solutions}.
+\bibitem[ZC26]{ZC} X. Zhang and Z. Cui, \emph{One crossing in an asymmetric
+gas?}, December 2026,
+\href{https://github.com/DelicateNorman/asymmetric-annihilation-threshold/blob/63cf68602d8530ce6c0ae00ffc8ffe2bf4c1e8e2/proof.md}{github.com/DelicateNorman/asymmetric-annihilation-threshold}.
+\end{thebibliography}
+\end{document}
